@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">
+  <rect width="960" height="540" fill="#F6F8FA"/>
+  <text x="480" y="36" text-anchor="middle" font-family="Segoe UI, Arial" font-size="22" fill="#111C28" font-weight="700">CarePulse EHR  Local Architecture</text>
+  <text x="480" y="58" text-anchor="middle" font-family="Segoe UI, Arial" font-size="12" fill="#536679">Fictional data · Not HIPAA · Not production</text>
+  <rect x="380" y="80" width="200" height="54" rx="8" fill="#fff" stroke="#DCE4EB"/>
+  <text x="480" y="112" text-anchor="middle" font-family="Segoe UI, Arial" font-size="14" fill="#16495E">Browser UI</text>
+  <path d="M480 134 v28" stroke="#0B6E8F" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="300" y="170" width="360" height="70" rx="8" fill="#16495E"/>
+  <text x="480" y="200" text-anchor="middle" font-family="Segoe UI, Arial" font-size="16" fill="#fff">Nginx :8080  static + least_conn LB</text>
+  <text x="480" y="222" text-anchor="middle" font-family="Segoe UI, Arial" font-size="12" fill="#B8D4DE">Routes /api lab ’ controller · clinical ’ api</text>
+  <path d="M390 240 v40" stroke="#0B6E8F" stroke-width="2"/>
+  <path d="M570 240 v40" stroke="#0B6E8F" stroke-width="2"/>
+  <rect x="220" y="290" width="220" height="80" rx="8" fill="#0B6E8F"/>
+  <text x="330" y="322" text-anchor="middle" font-family="Segoe UI, Arial" font-size="15" fill="#fff">API replicas (N)</text>
+  <text x="330" y="344" text-anchor="middle" font-family="Segoe UI, Arial" font-size="12" fill="#D6EEF5">FastAPI · JWT · RBAC</text>
+  <rect x="520" y="290" width="220" height="80" rx="8" fill="#087F79"/>
+  <text x="630" y="322" text-anchor="middle" font-family="Segoe UI, Arial" font-size="15" fill="#fff">Controller (1)</text>
+  <text x="630" y="344" text-anchor="middle" font-family="Segoe UI, Arial" font-size="12" fill="#D5F3F0">Load · scale · metrics</text>
+  <path d="M330 370 v40" stroke="#0B6E8F" stroke-width="2"/>
+  <path d="M630 370 v20 H330" stroke="#087F79" stroke-width="2"/>
+  <rect x="250" y="420" width="460" height="60" rx="8" fill="#fff" stroke="#14B8A6" stroke-width="2"/>
+  <text x="480" y="445" text-anchor="middle" font-family="Segoe UI, Arial" font-size="15" fill="#111C28">PostgreSQL volume  records, messages, test history</text>
+  <text x="480" y="465" text-anchor="middle" font-family="Segoe UI, Arial" font-size="12" fill="#536679">Prometheus scrapes /api/prometheus · Docker sock only on controller</text>
+  <defs><marker id="a" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#0B6E8F"/></marker></defs>
+</svg>

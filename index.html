@@ -588,6 +588,35 @@ color:#ffffff;
 
 }
 
+
+.project-video-wrap{
+width:100%;
+border-radius:18px;
+overflow:hidden;
+border:1px solid rgba(255,255,255,.08);
+background:#000;
+}
+.project-video-wrap video{
+display:block;
+width:100%;
+height:auto;
+max-height:540px;
+background:#000;
+}
+.shot-gallery{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+gap:12px;
+margin-top:16px;
+}
+.shot-gallery img{
+width:100%;
+border-radius:12px;
+border:1px solid rgba(255,255,255,.08);
+aspect-ratio:16/10;
+object-fit:cover;
+}
+
 /* FEATURED PROJECTS */
 
 .featured-project{
@@ -1848,6 +1877,7 @@ Projects & Portfolio
 
 <div class="panel-grid">
 
+
 <div class="panel featured-project">
 
 <div class="featured-inner">
@@ -1857,6 +1887,112 @@ Projects & Portfolio
 <div>
 
 <div class="featured-badge lead-badge">Lead Project</div>
+
+<h3>
+CarePulse EHR — Cloud Infrastructure, Automation &amp; Reliability Engineering
+</h3>
+
+<p class="featured-subtitle">
+AI-assisted local cloud engineering lab: fictional EHR UI on FastAPI/PostgreSQL with Docker Compose, Nginx load balancing, measured load tests, Prometheus, Kubernetes manifests, Terraform, and GitHub Actions deploy to a trusted self-hosted runner. <strong>Not HIPAA compliant. Not production-ready.</strong>
+</p>
+
+</div>
+
+<div class="project-links">
+
+<a href="https://github.com/mikejschartner/CarePulse-EHR-Cloud-Infrastructure" class="btn btn-primary" target="_blank" rel="noopener">
+GitHub Repository
+</a>
+
+<a href="https://github.com/mikejschartner/CarePulse-EHR-Cloud-Infrastructure/blob/main/docs/ARCHITECTURE.md" class="btn btn-secondary" target="_blank" rel="noopener">
+Architecture
+</a>
+
+</div>
+
+</div>
+
+<div class="project-media">
+
+<div class="project-video-wrap">
+<video controls playsinline preload="metadata" poster="assets/carepulse/carepulse-demo-thumb.jpg">
+<source src="assets/carepulse/carepulse-demo.mp4" type="video/mp4">
+Your browser does not support embedded video.
+</video>
+</div>
+
+<div class="media-frame">
+<img src="assets/carepulse/architecture.svg" alt="CarePulse architecture: browser, Nginx, API replicas, controller, PostgreSQL">
+</div>
+
+</div>
+
+<div class="shot-gallery">
+<img src="assets/carepulse/login.png" alt="CarePulse login">
+<img src="assets/carepulse/doctor-patient-messages.png" alt="Physician messaging">
+<img src="assets/carepulse/operations.png" alt="Cloud operations">
+<img src="assets/carepulse/diagnostics-running.png" alt="Live diagnostics">
+<img src="assets/carepulse/test-history.png" alt="Test history">
+</div>
+
+<div class="project-tags">
+<div class="project-tag">FastAPI</div>
+<div class="project-tag">PostgreSQL</div>
+<div class="project-tag">Docker Compose</div>
+<div class="project-tag">Nginx</div>
+<div class="project-tag">Prometheus</div>
+<div class="project-tag">Kubernetes</div>
+<div class="project-tag">Terraform</div>
+<div class="project-tag">GitHub Actions</div>
+<div class="project-tag">Locust</div>
+<div class="project-tag">Pytest</div>
+</div>
+
+<div class="architecture-grid">
+
+<div class="arch-card">
+<h4>What it demonstrates</h4>
+<p>End-to-end request flow from UI through Nginx to scalable API replicas, with a singleton controller for allowlisted load generation, scaling, faults, and metrics — Docker socket never exposed to the browser.</p>
+</div>
+
+<div class="arch-card">
+<h4>Measured performance</h4>
+<p>Identical 50 rps / 40s workloads: 1 replica avg <strong>75.8 ms</strong> → 2 replicas avg <strong>65.0 ms</strong> (~14% improvement), 0 errors. CPU autoscaler stayed idle on light GETs (honest bottleneck finding).</p>
+</div>
+
+<div class="arch-card">
+<h4>CI/CD</h4>
+<p>GitHub-hosted validate (pytest + image build). Deploy only on push to <code>main</code> via self-hosted runner labels <code>carepulse-local</code>. Health-gated rollback; volumes preserved.</p>
+</div>
+
+<div class="arch-card">
+<h4>Security</h4>
+<p>Argon2 + JWT, login lockout, server RBAC, patient ownership checks, sanitized audit log, admin-only infrastructure controls. Fictional data only.</p>
+</div>
+
+</div>
+
+<details class="project-details">
+<summary>Read the full technical breakdown</summary>
+<p><strong>Skills shown.</strong> Container networking, persistence, load balancing, capacity testing, observability, infrastructure-as-code, and continuous delivery on a $0 local stack.</p>
+<p style="margin-top:14px;"><strong>Why it leads my portfolio.</strong> It connects a realistic multi-role application to real infrastructure controls and measured results — not mock dashboards — while staying explicit about lab limits and non-compliance claims.</p>
+<p style="margin-top:14px;">Repository: <a href="https://github.com/mikejschartner/CarePulse-EHR-Cloud-Infrastructure" target="_blank" rel="noopener">CarePulse-EHR-Cloud-Infrastructure</a></p>
+</details>
+
+</div>
+
+</div>
+
+
+<div class="panel featured-project">
+
+<div class="featured-inner">
+
+<div class="featured-header">
+
+<div>
+
+<div class="featured-badge">Featured Side Project</div>
 
 <h3>
 WMCloudX
