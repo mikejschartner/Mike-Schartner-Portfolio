@@ -1893,7 +1893,7 @@ CarePulse EHR — Cloud Infrastructure, Automation &amp; Reliability Engineering
 </h3>
 
 <p class="featured-subtitle">
-AI-assisted local cloud engineering lab: fictional EHR UI on FastAPI/PostgreSQL with Docker Compose, Nginx load balancing, measured load tests, Prometheus, Kubernetes manifests, Terraform, and GitHub Actions deploy to a trusted self-hosted runner. <strong>Not HIPAA compliant. Not production-ready.</strong>
+AI-assisted local cloud engineering lab: fictional EHR UI on FastAPI/PostgreSQL with Docker Compose, Nginx load balancing, Prometheus, kind Kubernetes HPA (verified 1→4→1), Terraform, and GitHub Actions deploy to a trusted self-hosted runner. Live demo video records the running UI plus real kubectl HPA evidence. <strong>Not HIPAA compliant. Not production-ready.</strong>
 </p>
 
 </div>
@@ -1941,7 +1941,8 @@ Your browser does not support embedded video.
 <div class="project-tag">Docker Compose</div>
 <div class="project-tag">Nginx</div>
 <div class="project-tag">Prometheus</div>
-<div class="project-tag">Kubernetes</div>
+<div class="project-tag">Kubernetes HPA</div>
+<div class="project-tag">kind</div>
 <div class="project-tag">Terraform</div>
 <div class="project-tag">GitHub Actions</div>
 <div class="project-tag">Locust</div>
@@ -1957,7 +1958,7 @@ Your browser does not support embedded video.
 
 <div class="arch-card">
 <h4>Measured performance</h4>
-<p>Identical 50 rps / 40s workloads: 1 replica avg <strong>75.8 ms</strong> → 2 replicas avg <strong>65.0 ms</strong> (~14% improvement), 0 errors. CPU autoscaler stayed idle on light GETs (honest bottleneck finding).</p>
+<p>Kubernetes HPA on kind (identical in-cluster CPU stress): HPA off <strong>20.2 rps</strong> / p95 1401 ms → HPA on <strong>73.1 rps</strong> / p95 607 ms at 4 replicas (<strong>+261% throughput</strong>). Compose Nginx LB: 75.8→65.0 ms avg (~14%) on a light GET mix.</p>
 </div>
 
 <div class="arch-card">
