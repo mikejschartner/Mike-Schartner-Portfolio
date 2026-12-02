@@ -591,56 +591,55 @@ color:#ffffff;
 
 .project-video-wrap{
 width:100%;
-max-width:920px;
-margin:0 0 20px;
-border-radius:18px;
+height:100%;
+margin:0;
+border-radius:0;
 overflow:hidden;
-border:1px solid rgba(255,255,255,.08);
+border:none;
 background:#0b0b0b;
-aspect-ratio:16/9;
 }
 .project-video-wrap video{
 display:block;
 width:100%;
 height:100%;
-max-height:480px;
-object-fit:contain;
+object-fit:cover;
+object-position:center;
 background:#0b0b0b;
 }
 .media-pair{
 display:grid;
-grid-template-columns:1.1fr .9fr;
+grid-template-columns:1fr 1fr;
 gap:16px;
 margin:0 0 20px;
 align-items:stretch;
 }
 .media-pair .media-frame{
+position:relative;
 min-height:0;
-aspect-ratio:auto;
+aspect-ratio:16/10;
 max-height:none;
-background:rgba(0,0,0,.22);
+background:#0b0b0b;
+padding:0;
+overflow:hidden;
 }
-.media-pair .media-frame img{
-min-height:0;
-height:auto;
-max-height:260px;
+.media-pair .media-frame > img,
+.media-pair .media-frame > .project-video-wrap{
+position:absolute;
+inset:0;
+display:block;
 width:100%;
+height:100%;
+max-height:none;
+margin:0;
+}
+.media-pair .media-frame > img{
+object-fit:cover;
+object-position:center;
+background:#0b0b0b;
+}
+.media-pair .media-frame img.chart-fit{
 object-fit:contain;
 object-position:center;
-background:transparent;
-}
-.chart-frame{
-max-width:640px;
-margin:0 0 20px;
-}
-.chart-frame img{
-width:100%;
-height:auto;
-max-height:220px;
-object-fit:contain;
-border-radius:14px;
-border:1px solid rgba(255,255,255,.08);
-display:block;
 background:#0F1419;
 }
 .shot-gallery{
@@ -1317,12 +1316,12 @@ background:transparent;
 grid-template-columns:1fr;
 }
 
-.project-video-wrap{
-max-width:100%;
+.media-pair .media-frame{
+aspect-ratio:16/10;
 }
 
-.chart-frame img{
-max-height:180px;
+.project-video-wrap{
+max-width:100%;
 }
 
 .media-placeholder{
@@ -1949,15 +1948,18 @@ Architecture
 
 </div>
 
+<div class="media-pair media-pair-hero">
+<div class="media-frame">
 <div class="project-video-wrap">
 <video controls playsinline preload="metadata" poster="assets/carepulse/carepulse-demo-thumb.jpg">
 <source src="assets/carepulse/carepulse-demo.mp4" type="video/mp4">
 Your browser does not support embedded video.
 </video>
 </div>
-
-<div class="chart-frame">
-<img src="assets/carepulse/hpa_throughput_chart.png?v=3" alt="CarePulse HPA on vs off: +260.9% throughput, -56.7% p95 latency">
+</div>
+<div class="media-frame">
+<img class="chart-fit" src="assets/carepulse/hpa_throughput_chart.png?v=5" alt="CarePulse HPA on vs off: +260.9% throughput, -56.7% p95 latency">
+</div>
 </div>
 
 <div class="media-pair">
