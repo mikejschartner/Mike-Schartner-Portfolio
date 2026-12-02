@@ -1893,7 +1893,7 @@ CarePulse EHR — Cloud Infrastructure, Automation &amp; Reliability Engineering
 </h3>
 
 <p class="featured-subtitle">
-AI-assisted local cloud engineering lab: fictional EHR UI on FastAPI/PostgreSQL with Docker Compose, Nginx load balancing, Prometheus, kind Kubernetes HPA (verified 1→4→1), Terraform, and GitHub Actions deploy to a trusted self-hosted runner. Live demo video records the running UI plus real kubectl HPA evidence. <strong>Not HIPAA compliant. Not production-ready.</strong>
+Flagship local cloud lab: fictional EHR on FastAPI/PostgreSQL with Compose, Nginx, Prometheus, kind Kubernetes HPA (verified automatic <strong>1→4→1</strong>), Terraform sandbox, and GitHub Actions self-hosted deploy. Live demo features a controlled CPU-intensive HPA benchmark: <strong>+260.9% throughput</strong> and <strong>−56.7% p95 latency</strong>. <strong>Not HIPAA compliant. Not production-ready.</strong>
 </p>
 
 </div>
@@ -1927,6 +1927,10 @@ Your browser does not support embedded video.
 
 </div>
 
+<div class="media-frame" style="margin-top:18px;">
+<img src="assets/carepulse/hpa_throughput_chart.png" alt="CarePulse HPA on vs off: +260.9% throughput, -56.7% p95 latency">
+</div>
+
 <div class="shot-gallery">
 <img src="assets/carepulse/login.png" alt="CarePulse login">
 <img src="assets/carepulse/doctor-patient-messages.png" alt="Physician messaging">
@@ -1958,7 +1962,7 @@ Your browser does not support embedded video.
 
 <div class="arch-card">
 <h4>Measured performance</h4>
-<p>Kubernetes HPA on kind (identical in-cluster CPU stress): HPA off <strong>20.2 rps</strong> / p95 1401 ms → HPA on <strong>73.1 rps</strong> / p95 607 ms at 4 replicas (<strong>+261% throughput</strong>). Compose Nginx LB: 75.8→65.0 ms avg (~14%) on a light GET mix.</p>
+<p><strong>Controlled CPU-intensive HPA benchmark</strong> (in-cluster): HPA off <strong>20.2 rps</strong> / p95 1401 ms → HPA on <strong>73.1 rps</strong> / p95 607 ms at 4 replicas — <strong>+260.9% throughput</strong>, <strong>−56.7% p95</strong>, automatic <strong>1→4→1</strong>. Compose Nginx LB on light GETs: 75.8→65.0 ms avg (~14%).</p>
 </div>
 
 <div class="arch-card">
