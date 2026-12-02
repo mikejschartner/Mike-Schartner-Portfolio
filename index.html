@@ -591,23 +591,64 @@ color:#ffffff;
 
 .project-video-wrap{
 width:100%;
+max-width:920px;
+margin:0 0 20px;
 border-radius:18px;
 overflow:hidden;
 border:1px solid rgba(255,255,255,.08);
-background:#000;
+background:#0b0b0b;
+aspect-ratio:16/9;
 }
 .project-video-wrap video{
 display:block;
 width:100%;
+height:100%;
+max-height:480px;
+object-fit:contain;
+background:#0b0b0b;
+}
+.media-pair{
+display:grid;
+grid-template-columns:1.1fr .9fr;
+gap:16px;
+margin:0 0 20px;
+align-items:stretch;
+}
+.media-pair .media-frame{
+min-height:0;
+aspect-ratio:auto;
+max-height:none;
+background:rgba(0,0,0,.22);
+}
+.media-pair .media-frame img{
+min-height:0;
 height:auto;
-max-height:540px;
-background:#000;
+max-height:260px;
+width:100%;
+object-fit:contain;
+object-position:center;
+background:transparent;
+}
+.chart-frame{
+max-width:640px;
+margin:0 0 20px;
+}
+.chart-frame img{
+width:100%;
+height:auto;
+max-height:220px;
+object-fit:contain;
+border-radius:14px;
+border:1px solid rgba(255,255,255,.08);
+display:block;
+background:#0F1419;
 }
 .shot-gallery{
 display:grid;
-grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
 gap:12px;
-margin-top:16px;
+margin-top:8px;
+margin-bottom:20px;
 }
 .shot-gallery img{
 width:100%;
@@ -615,6 +656,7 @@ border-radius:12px;
 border:1px solid rgba(255,255,255,.08);
 aspect-ratio:16/10;
 object-fit:cover;
+background:#111;
 }
 
 /* FEATURED PROJECTS */
@@ -707,65 +749,58 @@ margin-top:10px;
 
 display:grid;
 
-grid-template-columns:1.2fr .8fr;
+grid-template-columns:1fr;
 
-gap:24px;
+gap:16px;
 
-margin-bottom:28px;
+margin-bottom:20px;
 
 }
 
 .media-frame{
 
-background:rgba(0,0,0,.35);
+background:rgba(0,0,0,.22);
 
 border:1px solid rgba(255,255,255,.08);
 
-border-radius:22px;
+border-radius:18px;
 
 overflow:hidden;
 
-min-height:220px;
+min-height:0;
 
 position:relative;
 
 }
 
-.media-frame img{
+.media-frame img,
+.media-frame video{
 
 width:100%;
 
-height:100%;
+height:auto;
 
-object-fit:cover;
+max-height:420px;
+
+object-fit:contain;
+
+object-position:center top;
 
 display:block;
 
-min-height:220px;
+min-height:0;
 
+background:transparent;
+
+}
+
+.project-media > .media-frame:only-child{
+max-width:960px;
 }
 
 .media-placeholder{
 
-display:flex;
-
-align-items:center;
-
-justify-content:center;
-
-text-align:center;
-
-padding:28px;
-
-min-height:220px;
-
-color:#9ca3af;
-
-line-height:1.7;
-
-font-size:14px;
-
-background:linear-gradient(135deg, rgba(168,85,247,.08), rgba(59,130,246,.08));
+display:none;
 
 }
 
@@ -1256,41 +1291,43 @@ gap:16px;
 
 .media-frame{
 
-min-height:unset;
+min-height:0;
 
-aspect-ratio:16/9;
+aspect-ratio:auto;
 
-max-height:320px;
+max-height:none;
 
 }
 
 .media-frame img{
 
-min-height:unset;
+min-height:0;
 
 height:auto;
 
-max-height:320px;
+max-height:280px;
 
 object-fit:contain;
 
-background:rgba(0,0,0,.45);
+background:transparent;
 
+}
+
+.media-pair{
+grid-template-columns:1fr;
+}
+
+.project-video-wrap{
+max-width:100%;
+}
+
+.chart-frame img{
+max-height:180px;
 }
 
 .media-placeholder{
 
-min-height:unset;
-
-padding:20px;
-
-font-size:15px;
-
-line-height:1.6;
-
-aspect-ratio:16/9;
-
-max-height:320px;
+display:none;
 
 }
 
@@ -1503,7 +1540,7 @@ width:100%;
 .media-frame img,
 .media-placeholder{
 
-max-height:260px;
+display:none;
 
 }
 
@@ -1912,8 +1949,6 @@ Architecture
 
 </div>
 
-<div class="project-media">
-
 <div class="project-video-wrap">
 <video controls playsinline preload="metadata" poster="assets/carepulse/carepulse-demo-thumb.jpg">
 <source src="assets/carepulse/carepulse-demo.mp4" type="video/mp4">
@@ -1921,20 +1956,22 @@ Your browser does not support embedded video.
 </video>
 </div>
 
+<div class="chart-frame">
+<img src="assets/carepulse/hpa_throughput_chart.png?v=3" alt="CarePulse HPA on vs off: +260.9% throughput, -56.7% p95 latency">
+</div>
+
+<div class="media-pair">
 <div class="media-frame">
-<img src="assets/carepulse/architecture.svg" alt="CarePulse architecture: browser, Nginx, API replicas, controller, PostgreSQL">
+<img src="assets/carepulse/architecture.png?v=3" alt="CarePulse architecture: browser, Nginx, API replicas, controller, PostgreSQL">
 </div>
-
+<div class="media-frame">
+<img src="assets/carepulse/operations.png" alt="CarePulse cloud operations dashboard">
 </div>
-
-<div class="media-frame" style="margin-top:18px;">
-<img src="assets/carepulse/hpa_throughput_chart.png" alt="CarePulse HPA on vs off: +260.9% throughput, -56.7% p95 latency">
 </div>
 
 <div class="shot-gallery">
 <img src="assets/carepulse/login.png" alt="CarePulse login">
 <img src="assets/carepulse/doctor-patient-messages.png" alt="Physician messaging">
-<img src="assets/carepulse/operations.png" alt="Cloud operations">
 <img src="assets/carepulse/diagnostics-running.png" alt="Live diagnostics">
 <img src="assets/carepulse/test-history.png" alt="Test history">
 </div>
@@ -2027,15 +2064,7 @@ Architecture
 
 <div class="media-frame">
 
-<img src="assets/wmcloudx-demo.gif?v=20250828" alt="WMCloudX operations dashboard, services health, Incident Lab, Security Center, and observability demo">
-
-</div>
-
-<div class="media-frame">
-
-<div class="media-placeholder">
-Repository: <strong>WMCloudX/CloudOps-Control-Center-Framework</strong>. Full stack via Desktop launcher or Docker Compose — PostgreSQL, Prometheus, Grafana, Loki, and k6 load tests.
-</div>
+<img src="assets/wmcloudx-dashboard.png?v=3" alt="WMCloudX Incident Lab — populated CloudOps control center with traffic surge, failure, CPU spike, database latency, and bad deployment scenarios">
 
 </div>
 
@@ -2192,14 +2221,6 @@ Architecture
 
 </div>
 
-<div class="media-frame">
-
-<div class="media-placeholder">
-Public GitHub repo is a safe architecture showcase. Proprietary prediction weights, API keys, license exports, and private user data stay out of Git.
-</div>
-
-</div>
-
 </div>
 
 <div class="project-tags">
@@ -2349,14 +2370,6 @@ Alpaca Paper API
 <div class="media-frame">
 
 <img src="assets/wmgoldmine-demo.gif" alt="WMGOLDMINE live quotes, signals, and Challenge Mode demo">
-
-</div>
-
-<div class="media-frame">
-
-<div class="media-placeholder">
-Packaged as <strong>WMGOLDMINE.exe</strong> with PyInstaller — local FastAPI on port 8787, pywebview desktop shell, and a friend share folder with README + empty <strong>.env</strong> for Alpaca paper keys.
-</div>
 
 </div>
 
@@ -2512,14 +2525,6 @@ Android Repo
 
 </div>
 
-<div class="media-frame">
-
-<div class="media-placeholder">
-CI/CD pipeline: push to <strong>main</strong> builds artifacts; tag <strong>vX.Y.Z</strong> publishes GitHub Releases with fixed updater asset names on both repos.
-</div>
-
-</div>
-
 </div>
 
 <div class="project-tags">
@@ -2669,14 +2674,6 @@ Releases
 <div class="media-frame">
 
 <img src="assets/wmnavigation-demo.gif" alt="WMNavigation live UI: map overlay, raid panel, loot filters, and active quests">
-
-</div>
-
-<div class="media-frame">
-
-<div class="media-placeholder">
-CI/CD pipeline: push tag <strong>v0.6.x</strong> → smoke test the Qt app → PyInstaller on windows-latest → GitHub Release. Clients poll Releases and replace the exe.
-</div>
 
 </div>
 
